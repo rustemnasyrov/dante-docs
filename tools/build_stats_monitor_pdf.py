@@ -31,6 +31,7 @@ img[src*="stats_monitor/diagnostics"] { width: 95mm; }
 img[src*="stats_monitor/simulation"], img[src*="stats_monitor/race_setup"],
 img[src*="stats_monitor/athlete_card"] { width: 90mm; }
 img[src*="stats_monitor/dc2_"] { width: 58mm; }
+img[src*="stats_monitor/help_popup"] { width: 110mm; }
 .cover img { width: 160mm; }
 """
 
