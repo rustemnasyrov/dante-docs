@@ -5,7 +5,7 @@ Markdown → HTML (pandoc) → PDF (headless Chrome) → колонтитулы,
 Запуск из любой папки:  python3 tools/build_stats_monitor_pdf.py
 Нужны: pandoc, Google Chrome, пакеты pymupdf и pillow.
 
-Картинки, которых ещё нет на диске (например, `![TODO: ...](images/stats_monitor/todo_*.png)`),
+Картинки, которых ещё нет на диске (например, `![TODO: ...](../images/stats_monitor/todo_*.png)`),
 заменяются заметной заглушкой с текстом подписи: файл-заглушка создаётся по указанному пути.
 Чтобы вставить настоящий скриншот, положите его по тому же пути и уберите «TODO:» из подписи.
 """
@@ -18,9 +18,9 @@ import pymupdf as fitz  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 ROOT = base.ROOT
-MD = ROOT / "Руководство_Dante_stats_monitor.md"
+MD = ROOT / "stats-monitor" / "Руководство_Dante_stats_monitor.md"
 OUT = ROOT / "dist" / "Руководство_Dante_stats_monitor.pdf"
-COVER_IMG = "images/stats_monitor/scoreboard_race.png"
+COVER_IMG = "../images/stats_monitor/scoreboard_race.png"
 
 base.FOOTER_TEXT = "Программа Dante stats monitor · Начало работы"
 base.CSS += """
@@ -70,7 +70,7 @@ def make_placeholder(path: Path, caption: str):
 
 def ensure_images(md: str):
     for alt, src in re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", md):
-        p = ROOT / src
+        p = MD.parent / src
         if not p.exists():
             make_placeholder(p, alt)
             print("заглушка:", src)
@@ -94,12 +94,13 @@ def preprocess(md: str):
 def main():
     md = MD.read_text()
     ensure_images(md)
-    if not (ROOT / COVER_IMG).exists():
-        make_placeholder(ROOT / COVER_IMG, "Главное окно")
+    if not (MD.parent / COVER_IMG).exists():
+        make_placeholder(MD.parent / COVER_IMG, "Главное окно")
     cover, body, headings = preprocess(md)
     with tempfile.TemporaryDirectory() as td:
-        wd = Path(td)
-        os.symlink(ROOT / "images", wd / "images")
+        wd = Path(td) / MD.parent.name
+        wd.mkdir()
+        os.symlink(ROOT / "images", wd.parent / "images")
         pages = {}
         for _ in range(3):
             pdf = base.render(cover, base.toc_html(headings, pages), body, wd)

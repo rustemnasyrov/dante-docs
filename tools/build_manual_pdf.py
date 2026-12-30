@@ -10,7 +10,7 @@ from pathlib import Path
 import pymupdf as fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-MD = ROOT / "Руководство_пользователя_DC2.md"
+MD = ROOT / "dc2" / "Руководство_пользователя_DC2.md"
 OUT = ROOT / "dist" / "Руководство_пользователя_DC2.pdf"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 FOOTER_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
@@ -93,7 +93,7 @@ def preprocess(md: str):
 <div class="brand">Гребной тренажёр Dante</div>
 <h1>Панель управления<br>(дисплейный модуль DC2)</h1>
 <div class="sub">Руководство пользователя</div>
-<img src="images/screens/main.jpg" alt="">
+<img src="../images/screens/main.jpg" alt="">
 <div class="ver">Версия документа {m_doc.group(1).strip() if m_doc else ''}<br>Версия прошивки {m_fw.group(1).strip() if m_fw else ''}</div>
 </div>
 """
@@ -170,8 +170,9 @@ def finish(pdf: Path, headings, pages, out: Path):
 def main():
     cover, body, headings = preprocess(MD.read_text())
     with tempfile.TemporaryDirectory() as td:
-        wd = Path(td)
-        os.symlink(ROOT / "images", wd / "images")
+        wd = Path(td) / MD.parent.name
+        wd.mkdir()
+        os.symlink(ROOT / "images", wd.parent / "images")
         pages = {}
         for attempt in range(3):
             pdf = render(cover, toc_html(headings, pages), body, wd)
