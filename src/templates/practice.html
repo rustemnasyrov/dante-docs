@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dante · Практикум DC2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101519;color:#f1f5f7;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1460px;margin:auto;padding:20px} header,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:23px;margin:0 auto 0 0}button{background:#1b252e;color:#eef6fa;border:1px solid #49606c;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#102023;background:#5ce1dc;border-color:#5ce1dc}
+article{display:grid;grid-template-columns:270px 1fr;gap:20px;margin-top:18px}
+aside{padding:0 12px 0 0}h2{font-size:19px;color:#67e8f9;margin:6px 0}p{margin:8px 0 20px}
+summary{cursor:pointer;font-weight:600}details{border-top:1px solid #334956;padding:12px 0}details p,small{font-size:14px;color:#c5d6dc}
+iframe{width:100%;height:1000px;border:0;border-radius:12px;background:#121619}
+[hidden]{display:none}
+@media(max-width:940px){article{display:block}iframe{margin-top:12px;height:1200px}aside{padding:0}}
+</style></head>
+<body><main>
+<header><h1>Dante · Практикум DC2</h1>
+<nav aria-label="Дисплей"><button aria-pressed="true" data-panel="v">DC2-V · Вертикальный</button><button aria-pressed="false" data-panel="h">DC2-H · Горизонтальный</button></nav></header>
+<article><aside>
+<h2>Попробуйте на экране</h2>
+<p>Нажимайте кнопки панели. К любому экрану можно перейти по номеру в списке. Данные учебные, связь с тренажёром не нужна.</p>
+<small id="v-note">DC2-V · 0.18.3. Для нового меню оставьте «До изменений» выключенным.</small>
+<small id="h-note" hidden>DC2-H · 0.19.0. Обзор проекта. «На стенде» и «С правками» показывают разные варианты. Работа на устройстве требует проверки.</small>
+<details open><summary>1. Выберите спортсмена</summary><p>Откройте страницу 1. Нажмите на профиль или перейдите к странице 5. Выберите спортсмена, проверьте вес. Вернитесь в меню.</p></details>
+<details><summary>2. Задайте цель</summary><p>Откройте быструю тренировку (11). Выберите дистанцию. На странице 12 найдите время, метры, темп и график. Сравните с итогами на странице 13.</p></details>
+<details><summary>3. Найдите результат</summary><p>На странице 14 откройте «Все», затем «Мои». Надпись на кнопке означает переход в другой список. В имитаторе сначала показаны свои записи, а на DC2-V 0.6.26 — все. Нажмите календарь и выберите день.</p></details>
+<details><summary>4. Подготовьте заезд</summary><p>На странице 4 задайте группу и дорожку. Сравните экраны ожидания (16) и заезда (17). Запустить гонку из Coach в этом имитаторе нельзя.</p></details>
+<small>Выбор панели сохраняет состояние каждого примера. Для сброса учебных данных перезагрузите страницу.</small>
+</aside><div>
+<iframe id="v" title="DC2-V" sandbox="allow-scripts" srcdoc="__VERTICAL__"></iframe>
+<iframe id="h" title="DC2-H" sandbox="allow-scripts" hidden srcdoc="__HORIZONTAL__"></iframe>
+</div></article></main>
+<script>
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+ for(const b of document.querySelectorAll('button')){
+  const id=b.dataset.panel, active=b===button;
+  b.setAttribute('aria-pressed',String(active));
+  document.getElementById(id).hidden=document.getElementById(id+'-note').hidden=!active;
+ }
+}
+</script></body></html>

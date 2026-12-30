@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dante DC2 — быстрый старт</title>
+<title>Dante DC2-V — быстрый старт</title>
 <style>
   @page { size: A4 portrait; margin: 8mm; }
   :root { --bg:#0e1419; --panel:#141c23; --line:#1f2b35; --cy:#22d3ee; --cy2:#67e8f9; --txt:#e6edf3; --mut:#9fb3c8; --or:#f59e0b; --ok:#34d399; }
   * { box-sizing: border-box; }
-  html, body { margin:0; background:#1b232b; color:var(--txt); font: 10.4px/1.3 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  html, body { margin:0; background:#1b232b; color:var(--txt); font: 10.5px/1.26 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .page { width: 210mm; min-height: 297mm; margin: 10px auto; background: var(--bg); padding: 8mm; display:flex; flex-direction:column; gap:6px; }
-  @media print { html, body { background:var(--bg); } .page { margin:0; width:auto; min-height:auto; padding:0; } }
+  @media print { html, body { background:var(--bg); } .page { margin:0; width:auto; min-height:auto; padding:3mm; } }
   header { display:flex; align-items:center; gap:14px; border-bottom:2px solid var(--cy); padding-bottom:6px; }
-  header h1 { margin:0; font-size:21px; letter-spacing:.5px; }
+  header h1 { margin:0; font-size:17px; letter-spacing:.5px; }
   header h1 small { display:block; font-size:11px; color:var(--mut); font-weight:400; letter-spacing:0; margin-top:2px; }
   .badge { margin-left:auto; text-align:right; color:var(--mut); font-size:10px; }
   .badge b { color:var(--cy2); font-size:12px; display:block; }
@@ -40,6 +40,17 @@
   .warn { border-left:3px solid var(--or); padding-left:6px; }
   .tip { border-left:3px solid var(--ok); padding-left:6px; }
   footer { margin-top:auto; color:var(--mut); font-size:9.5px; display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:4px; }
+  html { -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  .card, .steps, .row, .step > div { min-width:0 }
+  .row .shot { flex:none; aspect-ratio:600/1024 }
+  kbd { white-space:normal }
+  .card h2 { font-size:12px; letter-spacing:.2px }
+  .legend { grid-template-columns:1fr 1fr; gap:7px 12px }
+  .legend > div { display:block }
+  .legend b { color:var(--cy2) }
+  .bar span:first-of-type { flex:1 }
+  .bar .mut { max-width:142px }
+  .badge { flex:none }
   svg { display:block; }
 </style>
 </head>
@@ -47,76 +58,64 @@
 <div class="page">
   <header>
     <svg width="44" height="44" viewBox="0 0 44 44"><rect x="6" y="2" width="32" height="40" rx="5" fill="#0b0f13" stroke="#22d3ee" stroke-width="2"/><rect x="10" y="7" width="24" height="30" rx="2" fill="#1b262f"/><path d="M14 13h16M14 18h16M14 23h12" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/></svg>
-    <h1>Гребной тренажёр Dante — панель управления DC2<small>Быстрый старт: первая тренировка за две минуты</small></h1>
-    <div class="badge"><b>Прошивка 0.6.10</b>Полное руководство: «Руководство_пользователя_DC2»</div>
+    <h1>Гребной тренажёр Dante — панель управления DC2-V<small>Быстрый старт · 600 × 1024 · Руководство 2.0</small></h1>
+    <div class="badge"><b>ESP32 0.6.26 · DGUS 0.18.3</b>API 4.5 · Dante Coach 0.5.0</div>
   </header>
 
   <div class="three">
     <div class="card">
       <h2><span class="num">1</span>Включите и выберите цель</h2>
       <div class="row">
-        <img class="shot" src="../../data/dc2/screenshots/main.jpg" alt="Главное меню">
+        <img class="shot" src="../../data/dc2/screenshots/vertical/01-preview.png" alt="Включите и выберите цель">
         <div class="steps">
-          <div class="step"><span class="num">а</span><div>Включите питание переключателем на корпусе — откроется <b>главное меню</b>.</div></div>
-          <div class="step"><span class="num">б</span><div>Нажмите <kbd>БЫСТРАЯ ТРЕНИРОВКА</kbd>.</div></div>
-          <div class="step"><span class="num">в</span><div>Выберите пресет: <b>1000…10000 м</b>, <b>30 мин</b>, <b>5×500 м</b> или <b>со сплитами</b>.</div></div>
-          <div class="step"><span class="num">г</span><div>Нажмите синюю кнопку с гребцом внизу.</div></div>
+          <div class="step"><span class="num">а</span><div>Включите питание. Проверьте <b>спортсмена и вес</b> вверху.</div></div>
+          <div class="step"><span class="num">б</span><div>Нажмите строку для выбора профиля 1…6. Задайте вес и нажмите <kbd>МЕНЮ</kbd>.</div></div>
+          <div class="step"><span class="num">в</span><div>В <kbd>НАСТРОЙКАХ</kbd> проверьте дату и модель A1 или C2.</div></div>
         </div>
       </div>
-      <p class="tip" style="margin:5px 0 0">Ещё проще: начните грести прямо в главном меню — панель сама откроет экран тренировки.</p>
+      <p class="tip" style="margin:6px 0 0">Для свободной гребли начните грести прямо в меню. После 60 с без движения панель сама сохранит результат до последнего движения.</p>
     </div>
-
     <div class="card">
       <h2><span class="num">2</span>Гребите</h2>
       <div class="row">
-        <img class="shot" src="../../data/dc2/screenshots/fast_start.jpg" alt="Быстрая тренировка">
+        <img class="shot" src="../../data/dc2/screenshots/vertical/11.png" alt="Гребите">
         <div class="steps">
-          <div class="step"><span class="num">а</span><div>После запуска на экране нули — <b>отсчёт начнётся с первого гребка</b>.</div></div>
-          <div class="step"><span class="num">б</span><div>Дистанция до цели идёт <b>на уменьшение</b>, время считается <b>от нуля вперёд</b>.</div></div>
-          <div class="step"><span class="num">в</span><div>Цель достигнута — экран <b>ФИНИШ</b>; запись уже в истории.</div></div>
-          <div class="step"><span class="num">г</span><div>Выйти раньше: <kbd>МЕНЮ</kbd> → <kbd>OK</kbd>. Дольше 30 с — в истории с пометкой «Не завершена!», короче — не сохраняется.</div></div>
+          <div class="step"><span class="num">а</span><div>Нажмите <b>Быстрая тренировка</b> и выберите цель, например 1000 м.</div></div>
+          <div class="step"><span class="num">б</span><div>Нажмите синюю кнопку с гребцом. Вес уже зафиксирован.</div></div>
+          <div class="step"><span class="num">в</span><div>Начните грести. До цели в метрах идёт обратный отсчёт. На финише результат сохранится.</div></div>
         </div>
       </div>
-      <p class="warn" style="margin:5px 0 0">Между интервалами — экран <b>ОТДЫХ</b> с отсчётом; три коротких сигнала — скоро следующий интервал.</p>
+      <p class="tip" style="margin:6px 0 0">Выйти раньше можно через <kbd>МЕНЮ</kbd> → <kbd>OK</kbd>. До финиша запись сохранится только при длительности больше 30 с. Для цели появится отметка «Прервана».</p>
     </div>
-
     <div class="card">
       <h2><span class="num">3</span>Смотрите результат</h2>
       <div class="row">
-        <img class="shot" src="../../data/dc2/screenshots/history.jpg" alt="История тренировок">
+        <img class="shot" src="../../data/dc2/screenshots/vertical/14-all.png" alt="Смотрите результат">
         <div class="steps">
-          <div class="step"><span class="num">а</span><div><kbd>ИСТОРИЯ ТРЕНИРОВОК</kbd> — список от новых к старым: дистанция, время, мощность, темп, частота.</div></div>
-          <div class="step"><span class="num">б</span><div><kbd>ПОДРОБНЕЕ</kbd> — таблица по интервалам и сплитам.</div></div>
-          <div class="step"><span class="num">в</span><div><kbd>СПОРТСМЕН</kbd> — задайте вес в одном из 6 профилей: он попадёт в запись.</div></div>
+          <div class="step"><span class="num">а</span><div>Откройте <b>Историю тренировок</b>. Сначала видны все спортсмены за последний день с записями.</div></div>
+          <div class="step"><span class="num">б</span><div>Нажмите <kbd>МОИ</kbd> и выберите дату в календаре. На рисунке уже открыты «Мои».</div></div>
+          <div class="step"><span class="num">в</span><div>Нажмите строку. <b>Итог</b> дан без отдыха.</div></div>
         </div>
       </div>
+      <p class="tip" style="margin:6px 0 0">«Мои» отбирает по номеру профиля, а при назначении из Coach — по переданному имени. Если записи нет, вернитесь к <kbd>ВСЕ</kbd>.</p>
     </div>
   </div>
 
   <div class="card wide">
-      <h2>Что на экране тренировки</h2>
-      <div style="display:grid; grid-template-columns: 118px 1fr; gap:8px; align-items:start">
-        <img class="shot" src="../../data/dc2/annotated/active_workout.jpg" alt="Экран тренировки">
-        <div class="legend">
-          <div><span class="num">1</span><div><b>Время</b> от первого гребка (отдых входит)</div></div>
-          <div><span class="num">2</span><div><b>Дистанция</b>: остаток до цели или пройдено</div></div>
-          <div><span class="num">3</span><div><b>Текущий темп</b> /500 м по текущей скорости</div></div>
-          <div><span class="num">4</span><div><b>Гребков в минуту</b> сейчас</div></div>
-          <div><span class="num">5</span><div><b>Пульс</b> (если подключён пульсометр)</div></div>
-          <div><span class="num">6</span><div><b>Средний темп</b> за интервал; пока стоите — ухудшается</div></div>
-          <div><span class="num">7</span><div><b>Средняя частота</b> за интервал</div></div>
-          <div><span class="num">8</span><div><b>Прогноз</b> — метры за 30 мин при таком темпе</div></div>
-          <div><span class="num">9</span><div><b>Кривая мощности гребка</b>: жёлтая — последний, серая — предыдущий, светлая — эталон/лучший</div></div>
-          <div><span class="num">10</span><div><b>Последний гребок</b>: длина (см), мощность (Вт), работа (Дж), сила (Н)</div></div>
-          <div><span class="num">11</span><div><kbd>ЛУЧШАЯ</kbd>/<kbd>ЭТАЛОН</kbd> и эталоны DDR · ADAM · GRINKO · RSBG</div></div>
-          <div><span class="num">12</span><div><kbd>ТЕМП</kbd> <kbd>МОЩНОСТЬ</kbd> <kbd>КАРДИО</kbd> — линии нижнего графика</div></div>
-          <div><span class="num">13</span><div><b>Интервал</b> графика: 1…25 мин</div></div>
-          <div><span class="num">14</span><div><b>История показателей</b>, точка каждые 2 с</div></div>
-          <div><span class="num">15</span><div><kbd>МЕНЮ</kbd> — выход (с подтверждением)</div></div>
-          <div><span class="num">16</span><div><kbd>СТАТИСТИКА</kbd> — показать/скрыть графики</div></div>
-          <div><span class="num">17</span><div><kbd>ЛИДЕР</kbd> — дорожка с лодкой виртуального соперника</div></div>
-        </div>
+    <h2>Что на экране тренировки</h2>
+    <div style="display:grid;grid-template-columns:142px 1fr;gap:12px;align-items:start">
+      <img class="shot" src="../../data/dc2/screenshots/vertical/12-preview.png" alt="Тренировка с графиками в режиме A1">
+      <div class="legend">
+        <div><b>Время и метры.</b> Отсчёт начинается с первого гребка. Без цели по дистанции показаны пройденные метры. В общее время программы входит отдых.</div>
+        <div><b>Модель рядом с /500.</b> A1 «Одиночка» учитывает вес. C2 «Concept2» рассчитывает темп по мощности. Выбор общий для всех профилей.</div>
+        <div><b>Темп /500.</b> Сколько времени займут 500 м с текущей скоростью. Чем меньше, тем быстрее. Ниже — средний темп и прогноз на 30 минут.</div>
+        <div><b>Частота и пульс.</b> Слева — гребки в минуту, справа у сердца — удары в минуту. Прочерки означают, что нет данных от пульсометра.</div>
+        <div><b>Профиль мощности.</b> Пик каждой кривой равен 100 %. Сравните форму последнего гребка с лучшим по работе или с эталоном.</div>
+        <div><b>Последний гребок.</b> Длина (см), мощность (Вт), работа (Дж), сила (Н). Столбик справа показывает среднюю силу до 1000 Н. «+» означает превышение шкалы.</div>
+        <div><b>Статистика.</b> Включите графики. Для нижнего выберите «Темп» (гр/мин), «Мощность» или «Кардио». Стрелки меняют окно от 1 до 25 минут.</div>
+        <div><b>Лидер и отдых.</b> Если задан соперник, кнопка «Лидер» показывает лодки. Между интервалами следите за обратным отсчётом отдыха.</div>
       </div>
+    </div>
   </div>
 
   <div class="grid4">
@@ -124,19 +123,19 @@
       <h2>Строка состояния</h2>
       <div class="icons">
         <div class="ico"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M2 7a15 15 0 0 1 22 0M6 11a9 9 0 0 1 14 0M10 15a3 3 0 0 1 6 0" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/></svg></div><div><b>Синий Wi‑Fi</b> — подключено к сети</div>
-        <div class="ico"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M2 7a15 15 0 0 1 22 0M6 11a9 9 0 0 1 14 0M10 15a3 3 0 0 1 6 0" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/></svg></div><div><b>Зелёный Wi‑Fi</b> — связь с программой заездов</div>
-        <div class="ico"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M9 2l8 7-8 7M9 2l8 14M5 6l8 6-8 6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b>Bluetooth</b> — подключён пульсометр</div>
+        <div class="ico"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M2 7a15 15 0 0 1 22 0M6 11a9 9 0 0 1 14 0M10 15a3 3 0 0 1 6 0" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/></svg></div><div><b>Зелёный Wi‑Fi</b> — связь с программой</div>
+        <div class="ico"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M9 2l8 7-8 7M9 2l8 14M5 6l8 6-8 6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b>Пульсометр</b> — подключён по Bluetooth</div>
         <div class="ico"><svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="4" width="22" height="10" rx="2" fill="none" stroke="#22d3ee" stroke-width="2"/><rect x="25" y="7" width="3" height="4" fill="#22d3ee"/><rect x="4" y="6" width="12" height="6" fill="#22d3ee"/></svg></div><div><b>Батарея</b>: 5 уровней; ≤10 % — на зарядку</div>
         <div class="ico"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M14 1L6 10h6l-2 7 8-9h-6z" fill="#f59e0b"/></svg></div><div><b>Молния</b> — идёт зарядка</div>
       </div>
-      <p class="mut" style="margin:5px 0 0">Даты 19.09.2000 в истории — часы не установлены: <kbd>ОПЦИИ И НАСТРОЙКИ</kbd> → <kbd>ИЗМЕНИТЬ</kbd>.</p>
+      <p class="mut" style="margin:5px 0 0">Нажмите QR или ID для увеличения. Сверьте ID тренажёра с Coach. Сканирование не назначает спортсмена.</p>
     </div>
 
     <div class="card">
       <h2>Подключения</h2>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><b>Wi‑Fi:</b> <kbd>ПОДКЛЮЧЕНИЯ</kbd> → <kbd>WI‑FI</kbd> → сеть → пароль (≥ 8 символов) → <kbd>→</kbd>. Панель помнит одну сеть.</div></div>
-        <div class="step"><span class="num">2</span><div><b>Пульсометр:</b> наденьте датчик, <kbd>ПОДКЛЮЧЕНИЯ</kbd> → <kbd>ПУЛЬСОМЕТР</kbd> → <kbd>Connect</kbd>. Пульс — в зоне 5 и на графике <kbd>КАРДИО</kbd>.</div></div>
+        <div class="step"><span class="num">1</span><div><b>Wi‑Fi:</b> <kbd>ПОДКЛЮЧЕНИЯ</kbd> → <kbd>WI‑FI</kbd> → сеть → пароль (8…20 символов) → <kbd>→</kbd>. Сеть 2,4 ГГц. После замены роутера выберите точку заново.</div></div>
+        <div class="step"><span class="num">2</span><div><b>Пульсометр:</b> наденьте датчик, <kbd>ПОДКЛЮЧЕНИЯ</kbd> → <kbd>ПУЛЬСОМЕТР</kbd> → <kbd>Connect</kbd>. Пульс — у сердца и на графике <kbd>КАРДИО</kbd>.</div></div>
         <div class="step"><span class="num">3</span><div><b>Заезд:</b> панели в одной сети (значок зелёный) или по кабелю CAN; в <kbd>ЗАЕЗД</kbd> задайте группу и дорожку. Старт даёт оператор.</div></div>
       </div>
     </div>
@@ -144,7 +143,7 @@
     <div class="card">
       <h2>Своя программа</h2>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><kbd>ТРЕНИРОВКА С ПРОГРАММОЙ</kbd> — выберите слот (1…99).</div></div>
+        <div class="step"><span class="num">1</span><div><kbd>Тренировка с программой</kbd> — выберите слот (1…99).</div></div>
         <div class="step"><span class="num">2</span><div>Число <b>интервалов</b>; для каждого — цель (время / дистанция / гребки), <b>отдых</b>, при желании <b>лидер</b> (темп /500 м) и <b>темп</b> (гр/мин).</div></div>
         <div class="step"><span class="num">3</span><div>Кнопка с гребцом — старт; программа сохраняется сама.</div></div>
       </div>
@@ -152,24 +151,22 @@
     </div>
 
     <div class="card">
-      <h2>Если что-то не так</h2>
+      <h2>Dante Coach 0.5.0</h2>
       <div class="steps">
-        <div class="step"><span class="num">?</span><div>Нули после старта — норма, сделайте гребок.</div></div>
-        <div class="step"><span class="num">?</span><div>Пароль не принимается — короче 8 символов.</div></div>
-        <div class="step"><span class="num">?</span><div>Экран гаснет — увеличьте <b>ТАЙМЕР</b> или <b>СНИЖЕНИЕ ЯРКОСТИ</b>.</div></div>
-        <div class="step"><span class="num">?</span><div>Пульс «--» — подключите пульсометр заново.</div></div>
-        <div class="step"><span class="num">?</span><div>Зависание — выключите и включите питание; данные сохраняются.</div></div>
+        <div>По Wi‑Fi в одной подсети откройте на ПК <b>Тренер → плитка → Спортсмен</b>. До запуска проверьте фамилию и вес в меню панели.</div>
+        <div>Если вес не передан, используется местный. Временное назначение не меняет шесть профилей.</div>
+        <div class="warn">При смене спортсмена с подтверждением изменится подпись всей текущей тренировки. Новый вес действует со следующего запуска.</div>
       </div>
     </div>
   </div>
 
   <div class="bar">
     <b style="color:var(--cy2)">ОБНОВЛЕНИЕ И УХОД</b>
-    <span>Обновления ищутся сами при Wi‑Fi с интернетом: <kbd>ОПЦИИ И НАСТРОЙКИ</kbd> → <kbd>ПОДРОБНЕЕ</kbd>. Во время обновления дисплея (несколько минут) экран не отвечает — <b>не выключайте питание</b>.</span>
+    <span>Подключите зарядку и Wi‑Fi с интернетом. Откройте <kbd>НАСТРОЙКИ</kbd> → <kbd>ПОДРОБНЕЕ</kbd>. При установке <b>не выключайте питание</b> до перезагрузки.</span>
     <span class="mut">Заряд — USB Type‑C · экран только пальцем · +10…+50 °C</span>
   </div>
 
-  <footer><span>Dante DC2 · Быстрый старт · v1.1 · 28.10.2026</span><span>Интерактивная справка: «Интерактивная_справка.html» — щёлкайте по элементам экрана</span></footer>
+  <footer><span>Dante DC2-V · Быстрый старт · 2.0 · 30.12.2026</span><span>Экраны имитатора · имена, ID и результаты приведены для примера</span></footer>
 </div>
 </body>
 </html>

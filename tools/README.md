@@ -8,15 +8,28 @@
 python3 tools/build_dist.py
 ```
 
-[build_dist.py](build_dist.py) встраивает иллюстрации в [памятку](../src/dc2/quick-start.html), печатает её в PDF и запускает три скрипта ниже. Пять готовых файлов попадают в [dist/](../dist/). Сохраняйте их имена, чтобы работали ссылки на сайте.
+[build_dist.py](build_dist.py) встраивает иллюстрации в памятки [DC2](../src/dc2/quick-start.html) и [Coach](../src/dante-coach/quick-start.html), печатает их в PDF и запускает три скрипта ниже. Готовые файлы попадают в [dist/](../dist/). Сохраняйте их имена, чтобы работали ссылки на сайте.
 
 | Скрипт | Исходники и результат |
 |---|---|
-| [build_help.py](build_help.py) | Объединяет [шаблон](../src/templates/help.html), [зоны экранов](../src/dc2/hotspots.json), [сценарии](../src/dc2/tours.json) и снимки DC2 в автономную справку |
+| [build_help.py](build_help.py) | Объединяет [шаблон](../src/templates/help.html), [зоны экранов](../src/dc2/hotspots.json), [сценарии](../src/dc2/tours.json) и снимки DC2 в архивную справку по 0.6.10 |
 | [build_manual_pdf.py](build_manual_pdf.py) | Преобразует [руководство DC2](../src/dc2/manual.md) в HTML через Pandoc и печатает в PDF через Chrome. PyMuPDF добавляет номера страниц, оглавление и закладки |
-| [build_stats_monitor_pdf.py](build_stats_monitor_pdf.py) | Собирает PDF из [руководства тренера](../src/stats-monitor/manual.md) с общей вёрсткой DC2 |
+| [build_coach_pdf.py](build_coach_pdf.py) | Собирает PDF из [руководства тренера](../src/dante-coach/manual.md) с общей вёрсткой DC2 |
 
 [paths.py](paths.py) определяет пути от корня репозитория. Переменная окружения `CHROME` задаёт путь к исполняемому файлу браузера. По умолчанию используются Chrome и шрифты macOS.
+
+## Съёмка панелей и практикум
+
+Для обновления снимков нужны Python с пакетами `playwright` и `pillow`, Chrome и локальная копия dc2-dwin с загруженными ресурсами Git LFS. Для редакции 2.0 использованы оба `index.html` из коммита `3aece44`. Укажите путь к корню dc2-dwin.
+
+```sh
+python3 tools/capture_dc2.py ../dc2-dwin
+python3 tools/build_dist.py
+```
+
+[Скрипт](capture_dc2.py) работает без сети. Он выбирает страницы по ID и сохраняет пиксели дисплея без рамки браузера. Файл `01.png` содержит базовый вид, `01-preview.png` — второй вариант при наличии различий. Для 0.6.26 новое меню DC2-V соответствует второму варианту. В журнале скрипт нажимает «Все» и календарь, на вертикальной панели также выбирает отдых, финиш и обратный отсчёт. Проверьте изменения набора снимков при обновлении имитатора.
+
+Результаты — [перечень экранов и контрольные суммы](../src/dc2/screens.md), PNG в [vertical](../data/dc2/screenshots/vertical/) и [horizontal](../data/dc2/screenshots/horizontal/), [практикум](../dist/Практикум_DC2.html) из [шаблона](../src/templates/practice.html). Имитаторы встроены в изолированные фреймы. При обновлении шаблона повторите съёмку. Скрипт обычной сборки оставляет готовый практикум без изменений.
 
 ## Подготовка иллюстраций
 
@@ -28,4 +41,15 @@ python3 tools/build_dist.py
 - `annotate.py` проверяет зоны касаний и создаёт иллюстрацию с выносками в `annotated/`. `crop_ui.py` собирает элементы интерфейса в `ui/`.
 - `transcribe.py` расшифровывает WAV из `data/dc2/audio/` в `data/dc2/transcripts/` с помощью mlx-whisper на Apple Silicon. Исходные видео и аудио исключены из Git.
 
-Снимки приложения находятся в [data/stats-monitor/screenshots/](../data/stats-monitor/screenshots/). Если оба руководства используют один экран панели, ссылайтесь на файл в [data/dc2/screenshots/](../data/dc2/screenshots/).
+Снимки приложения находятся в [data/dante-coach/screenshots/](../data/dante-coach/screenshots/). Если оба руководства используют один экран панели, ссылайтесь на файл в [data/dc2/screenshots/](../data/dc2/screenshots/).
+
+## Съёмка интерфейса Dante Coach
+
+[Скрипт](capture_coach.py) принимает каталог сборки Vite с файлом index.html. В редакции 2.0 использован код `software/stats-monitor-app` из коммита `6eda28e`. Используйте отдельную копию этой версии с зависимостями из pnpm-lock.yaml. Выполните в каталоге приложения `pnpm exec vite build --base ./`, затем из корня документации выполните
+
+```sh
+python3 tools/capture_coach.py /путь/к/software/stats-monitor-app/dist
+python3 tools/build_dist.py
+```
+
+Chrome получает файлы из локального каталога. [Учебные данные](../src/dante-coach/demo.js) заменяют ответы приложения. Скрипт не запускает Tauri, не читает рабочую базу и не управляет тренажёрами. Он снимает список устройств, сетку тренера, отложенную смену веса, список спортсменов, динамику, состав экипажа, экран экипажа, журнал, личный эталон и карту мощности. Остальные иллюстрации взяты из предыдущей редакции. После обновления интерфейса проверьте подписи и границы кадров.

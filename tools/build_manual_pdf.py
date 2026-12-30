@@ -32,10 +32,13 @@ table { border-collapse: collapse; width: 100%; font-size: 9.5pt; line-height: 1
 tr { page-break-inside: avoid; break-inside: avoid; }
 th { background: #e8f0fa; text-align: left; font-weight: 600; }
 th, td { border: 1px solid #c5cfdb; padding: 4pt 6pt; vertical-align: top; }
-figure { margin: 10pt 0 12pt; text-align: center; page-break-inside: avoid; break-inside: avoid; }
+td img[src*="dc2/screenshots/vertical/"] { width:48mm; }
+figure { margin: 8pt 0 9pt; text-align: center; page-break-inside: avoid; break-inside: avoid; }
 figcaption { font-size: 9pt; color: #5a6b7c; margin-top: 4pt; }
 img { max-width: 100%; display: block; margin: 0 auto; }
 img[src*="dc2/screenshots/"] { width: 58mm; border: 1px solid #d5dde6; }
+img[src$="/12-finish.png"], img[src$="/20.png"] { width:46mm; }
+img[src*="screenshots/horizontal/"] { width: 122mm; }
 img[src*="annotated/"] { width: 96mm; }
 img[src*="ui/"] { width: 100%; max-width: 150mm; }
 hr { display: none; }
@@ -52,8 +55,9 @@ a { color: #1b6ac9; text-decoration: none; }
 .cover .ver { margin-top: auto; font-size: 10pt; color: #5a6b7c; line-height: 1.6; }
 .toc a { display: flex; align-items: baseline; color: #14202c; }
 .toc .d { flex: 1; border-bottom: 1px dotted #9aa7b4; margin: 0 4pt 3pt; }
-.toc .l2 { font-weight: 600; margin-top: 7pt; }
-.toc .l3 { padding-left: 16pt; font-size: 9.8pt; }
+.toc { line-height: 1.16; }
+.toc .l2 { font-weight: 600; margin-top: 2pt; }
+.toc .l3 { padding-left: 16pt; font-size: 9.2pt; }
 """
 
 
@@ -93,7 +97,7 @@ def preprocess(md: str):
 <div class="brand">Гребной тренажёр Dante</div>
 <h1>Панель управления<br>(дисплейный модуль DC2)</h1>
 <div class="sub">Руководство пользователя</div>
-<img src="../../data/dc2/screenshots/main.jpg" alt="">
+<img src="../../data/dc2/screenshots/vertical/01-preview.png" alt="">
 <div class="ver">Версия документа {m_doc.group(1).strip() if m_doc else ''}<br>Версия прошивки {m_fw.group(1).strip() if m_fw else ''}</div>
 </div>
 """

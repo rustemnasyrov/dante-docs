@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Сборка PDF справки «Dante stats monitor — начало работы» тем же способом, что и руководство DC2:
+"""Сборка PDF справки «Dante Coach — начало работы» тем же способом, что и руководство DC2:
 Markdown → HTML (pandoc) → PDF (headless Chrome) → колонтитулы, оглавление с номерами страниц, закладки (PyMuPDF).
 
-Запуск из любой папки:  python3 tools/build_stats_monitor_pdf.py
+Запуск из любой папки:  python3 tools/build_coach_pdf.py
 Нужны: pandoc, Google Chrome, пакеты pymupdf и pillow.
 
-Картинки, которых ещё нет на диске (например, `![TODO: ...](../../data/stats-monitor/screenshots/todo_*.png)`),
+Картинки, которых ещё нет на диске (например, `![TODO: ...](../../data/dante-coach/screenshots/todo_*.png)`),
 заменяются заметной заглушкой с текстом подписи: файл-заглушка создаётся по указанному пути.
 Чтобы вставить настоящий скриншот, положите его по тому же пути и уберите «TODO:» из подписи.
 """
@@ -17,22 +17,29 @@ import build_manual_pdf as base  # noqa: E402
 import pymupdf as fitz  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-from paths import MONITOR, DIST, pdf_workspace
+from paths import COACH, DIST, pdf_workspace
 
-MD = MONITOR / "manual.md"
-OUT = DIST / "Руководство_Dante_stats_monitor.pdf"
-COVER_IMG = "../../data/stats-monitor/screenshots/scoreboard_race.png"
+MD = COACH / "manual.md"
+OUT = DIST / "Руководство_Dante_Coach.pdf"
+COVER_IMG = "../../data/dante-coach/screenshots/scoreboard_race.png"
 
-base.FOOTER_TEXT = "Программа Dante stats monitor · Начало работы"
+base.FOOTER_TEXT = "Программа Dante Coach · Начало работы"
 base.CSS += """
-img[src*="stats-monitor/screenshots/"] { width: 100%; max-width: 175mm; border: 1px solid #d5dde6; }
+.toc { line-height: 1.20; }
+.toc .l3 { font-size: 9.4pt; }
+.toc .l2 { margin-top: 3pt; }
+img[src$="/help_popup.png"] { max-height: 45mm; object-fit:contain; }
+img[src*="dante-coach/screenshots/"] { width: 100%; max-width: 175mm; border: 1px solid #d5dde6; }
 /* узкие кадры (карточка, графики, диалоги) — не растягивать на всю страницу */
-img[src*="stats-monitor/screenshots/device_card"], img[src*="stats-monitor/screenshots/charts"],
-img[src*="stats-monitor/screenshots/diagnostics"] { width: 95mm; }
-img[src*="stats-monitor/screenshots/simulation"], img[src*="stats-monitor/screenshots/race_setup"],
-img[src*="stats-monitor/screenshots/athlete_card"] { width: 90mm; }
-img[src*="stats-monitor/screenshots/dc2_"] { width: 58mm; }
-img[src*="stats-monitor/screenshots/help_popup"] { width: 110mm; }
+img[src*="dante-coach/screenshots/device_card"], img[src*="dante-coach/screenshots/charts"],
+img[src*="dante-coach/screenshots/diagnostics"] { width: 95mm; }
+img[src*="dante-coach/screenshots/simulation"], img[src*="dante-coach/screenshots/race_setup"],
+img[src*="dante-coach/screenshots/athlete_card"] { width: 90mm; }
+img[src*="dante-coach/screenshots/dc2_"] { width: 58mm; }
+img[src*="dante-coach/screenshots/help_popup"] { width: 110mm; }
+img[src$="/pending.png"] { max-width: 62mm; }
+img[src$="/progress.png"] { max-width: 144mm; }
+img[src$="/crew_form.png"] { max-width: 132mm; }
 .cover img { width: 160mm; }
 """
 
@@ -83,7 +90,7 @@ def preprocess(md: str):
     m_app = re.search(r"Версия программы[^:]*:\s*(.+)", md)
     cover = f"""<div class="cover">
 <div class="brand">Гребные тренажёры Dante</div>
-<h1>Программа<br>Dante stats monitor</h1>
+<h1>Dante Coach</h1>
 <div class="sub">Начало работы</div>
 <img src="{COVER_IMG}" alt="">
 <div class="ver">Версия документа {m_doc.group(1).strip() if m_doc else ''}<br>Версия программы {m_app.group(1).strip() if m_app else ''}</div>
@@ -112,13 +119,14 @@ def main():
             print("не найдены страницы:", missing, file=sys.stderr)
         base.finish(pdf, headings, pages, OUT)
     doc = fitz.open(OUT)
-    doc.set_metadata({"title": "Dante stats monitor — начало работы", "author": "Dante",
+    doc.set_metadata({"title": "Dante Coach — начало работы", "author": "Dante",
                       "subject": "Программа для гребных тренажёров Dante DC2"})
     tmp = OUT.with_suffix(".tmp.pdf")
     doc.save(tmp, garbage=3, deflate=True)
     n = len(doc)
     doc.close()
     tmp.replace(OUT)
+    (DIST / "Руководство_Dante_stats_monitor.pdf").write_bytes(OUT.read_bytes())
     print(OUT, round(OUT.stat().st_size / 1e6, 2), "MB,", n, "стр.")
 
 
