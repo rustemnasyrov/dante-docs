@@ -1,7 +1,7 @@
 import cv2, numpy as np, subprocess, os
 from extract_screen import find_screen_quad, warp, order_pts
-FF = "./venv/lib/python3.14/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v7.1"
-VID = "/Users/rust/work/dante-super-sport/doc/media/VID_20261021_175126.mp4"
+from paths import VIDEO as VID
+FF = os.environ.get("FFMPEG", "ffmpeg")
 names = {
  "main":30, "fast_start":85, "fast_start_splits":95, "splits_popup":725, "splits_popup_time":662,
  "race_setup":120, "history":1225, "workout_info":585, "athlete":1305, "wifi_list":1335,
@@ -23,6 +23,7 @@ def good_quad(img):
     asp = w / h
     if 0.53 <= asp <= 0.60 and h > 1100: return q
     return None
+os.makedirs("full", exist_ok=True)
 os.makedirs("final_screens", exist_ok=True)
 for n, t in names.items():
     img = frame(t)

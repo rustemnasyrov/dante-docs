@@ -1,3 +1,4 @@
+from paths import SCREENS
 import cv2, numpy as np, sys
 def cyan(img):
     hsv=cv2.cvtColor(img,cv2.COLOR_BGR2HSV); return cv2.inRange(hsv,(80,60,60),(110,255,255))
@@ -26,7 +27,7 @@ def clock_left(img, ymin, ymax):
     comps.sort(key=lambda s:s[0]); c=comps[0]
     return (int(c[0]), ymin+int(c[1]+c[3]/2))
 if __name__=="__main__":
-    ref=cv2.imread('/Users/rust/work/dante-super-sport/doc/images/screens/active_workout.jpg')
+    ref=cv2.imread(str(SCREENS / "active_workout.jpg"))
     print('ref status',status_line_right(ref,40,80,400))
     print('ref buttons',buttons(ref,945,1015))
     print('ref clock',clock_left(ref,15,55))

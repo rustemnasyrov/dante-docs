@@ -5,11 +5,11 @@ Markdown → HTML (pandoc) → PDF (headless Chrome) → колонтитулы,
 Запуск из любой папки:  python3 tools/build_stats_monitor_pdf.py
 Нужны: pandoc, Google Chrome, пакеты pymupdf и pillow.
 
-Картинки, которых ещё нет на диске (например, `![TODO: ...](../images/stats_monitor/todo_*.png)`),
+Картинки, которых ещё нет на диске (например, `![TODO: ...](../../data/stats-monitor/screenshots/todo_*.png)`),
 заменяются заметной заглушкой с текстом подписи: файл-заглушка создаётся по указанному пути.
 Чтобы вставить настоящий скриншот, положите его по тому же пути и уберите «TODO:» из подписи.
 """
-import os, re, sys, tempfile
+import re, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,21 +17,22 @@ import build_manual_pdf as base  # noqa: E402
 import pymupdf as fitz  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-ROOT = base.ROOT
-MD = ROOT / "stats-monitor" / "Руководство_Dante_stats_monitor.md"
-OUT = ROOT / "dist" / "Руководство_Dante_stats_monitor.pdf"
-COVER_IMG = "../images/stats_monitor/scoreboard_race.png"
+from paths import MONITOR, DIST, pdf_workspace
+
+MD = MONITOR / "manual.md"
+OUT = DIST / "Руководство_Dante_stats_monitor.pdf"
+COVER_IMG = "../../data/stats-monitor/screenshots/scoreboard_race.png"
 
 base.FOOTER_TEXT = "Программа Dante stats monitor · Начало работы"
 base.CSS += """
-img[src*="stats_monitor/"] { width: 100%; max-width: 175mm; border: 1px solid #d5dde6; }
+img[src*="stats-monitor/screenshots/"] { width: 100%; max-width: 175mm; border: 1px solid #d5dde6; }
 /* узкие кадры (карточка, графики, диалоги) — не растягивать на всю страницу */
-img[src*="stats_monitor/device_card"], img[src*="stats_monitor/charts"],
-img[src*="stats_monitor/diagnostics"] { width: 95mm; }
-img[src*="stats_monitor/simulation"], img[src*="stats_monitor/race_setup"],
-img[src*="stats_monitor/athlete_card"] { width: 90mm; }
-img[src*="stats_monitor/dc2_"] { width: 58mm; }
-img[src*="stats_monitor/help_popup"] { width: 110mm; }
+img[src*="stats-monitor/screenshots/device_card"], img[src*="stats-monitor/screenshots/charts"],
+img[src*="stats-monitor/screenshots/diagnostics"] { width: 95mm; }
+img[src*="stats-monitor/screenshots/simulation"], img[src*="stats-monitor/screenshots/race_setup"],
+img[src*="stats-monitor/screenshots/athlete_card"] { width: 90mm; }
+img[src*="stats-monitor/screenshots/dc2_"] { width: 58mm; }
+img[src*="stats-monitor/screenshots/help_popup"] { width: 110mm; }
 .cover img { width: 160mm; }
 """
 
@@ -98,9 +99,7 @@ def main():
         make_placeholder(MD.parent / COVER_IMG, "Главное окно")
     cover, body, headings = preprocess(md)
     with tempfile.TemporaryDirectory() as td:
-        wd = Path(td) / MD.parent.name
-        wd.mkdir()
-        os.symlink(ROOT / "images", wd.parent / "images")
+        wd = pdf_workspace(td, MD)
         pages = {}
         for _ in range(3):
             pdf = base.render(cover, base.toc_html(headings, pages), body, wd)

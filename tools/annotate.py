@@ -1,7 +1,8 @@
 import json, cv2, numpy as np, os, glob
 from PIL import Image, ImageDraw, ImageFont
-d = json.load(open("hotspots.json"))
-SRC = "/Users/rust/work/dante-super-sport/doc/images/screens"
+from paths import DC2, PANEL, SCREENS as SRC
+d = json.loads((DC2 / "hotspots.json").read_text())
+os.makedirs("dbg_hotspots", exist_ok=True)
 font_path = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 def draw_numbered(screen, out, scale=1.0):
     im = Image.open(f"{SRC}/{screen['img']}").convert("RGB")
@@ -28,7 +29,7 @@ def draw_debug(screen, out):
 for s in d["screens"]:
     draw_debug(s, f"dbg_hotspots/{s['id']}.jpg")
 aw = next(s for s in d["screens"] if s["id"] == "active_workout")
-draw_numbered(aw, "/Users/rust/work/dante-super-sport/doc/images/annotated/active_workout.jpg")
+draw_numbered(aw, PANEL / "annotated" / "active_workout.jpg")
 # contact sheets of debug overlays
 files = [f"dbg_hotspots/{s['id']}.jpg" for s in d["screens"]]
 th = [cv2.resize(cv2.imread(f), (400, 683)) for f in files]

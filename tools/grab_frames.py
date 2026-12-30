@@ -1,6 +1,7 @@
 import cv2, numpy as np, subprocess, os, sys
 from extract_screen import find_screen_quad, warp, order_pts
-FF="venv/bin/ffmpeg"; VID="/Users/rust/work/dante-super-sport/doc/media/VID_20261021_175126.mp4"
+from paths import VIDEO as VID
+FF = os.environ.get("FFMPEG", "ffmpeg")
 def frame(t):
     p=f"full/f_{t}.jpg"
     if not os.path.exists(p):
@@ -28,10 +29,13 @@ def norm(img):
     y,xl,xr=sl; s=596.0/(xr-xl); x0=xl-2/s; y0=y-60/s
     M=np.array([[s,0,-x0*s],[0,s,-y0*s]],np.float32)
     return cv2.warpAffine(img,M,(600,1024),flags=cv2.INTER_AREA,borderValue=(12,14,16))
-for t in [int(x) for x in sys.argv[1:]]:
-    img=frame(t); q=None
-    for dt in (0,-2,2,-4,4,-7,7):
-        q=good_quad(frame(t+dt))
-        if q is not None: break
-    if q is None: print("FAIL",t); continue
-    cv2.imwrite(f"cand/c_{t}.jpg",norm(warp(img,q)),[cv2.IMWRITE_JPEG_QUALITY,88]); print("ok",t)
+if __name__ == "__main__":
+    os.makedirs("full", exist_ok=True)
+    os.makedirs("cand", exist_ok=True)
+    for t in [int(x) for x in sys.argv[1:]]:
+        img=frame(t); q=None
+        for dt in (0,-2,2,-4,4,-7,7):
+            q=good_quad(frame(t+dt))
+            if q is not None: break
+        if q is None: print("FAIL",t); continue
+        cv2.imwrite(f"cand/c_{t}.jpg",norm(warp(img,q)),[cv2.IMWRITE_JPEG_QUALITY,88]); print("ok",t)

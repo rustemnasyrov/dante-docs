@@ -1,16 +1,17 @@
-"""Вырезает элементы интерфейса из images/screens/*.jpg (600×1024) и собирает
-наборные иллюстрации для раздела 4 руководства в images/ui/.
+"""Вырезает элементы интерфейса из data/dc2/screenshots/*.jpg (600×1024) и собирает
+наборные иллюстрации для раздела 4 руководства в data/dc2/ui/.
 Запуск из папки doc:  python3 tools/crop_ui.py
 """
 from PIL import Image, ImageDraw, ImageFont
-import os
-S = "images/screens/"; O = "images/ui/"; os.makedirs(O, exist_ok=True)
+from paths import PANEL, SCREENS
+UI = PANEL / "ui"
+UI.mkdir(exist_ok=True)
 BG = (12, 14, 16); FG = (205, 212, 220); PAD = 8
 FONT = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 22)
 
 def crop(img, rect, pad=PAD):
     x, y, w, h = rect
-    im = Image.open(S + img)
+    im = Image.open(SCREENS / img)
     return im.crop((max(0, x - pad), max(0, y - pad), min(600, x + w + pad), min(1024, y + h + pad)))
 
 def sheet(name, items, scale=1.0, gap=36, maxw=None):
@@ -31,7 +32,7 @@ def sheet(name, items, scale=1.0, gap=36, maxw=None):
         tw = FONT.getlength(cap)
         d.text((x + (w - tw) / 2, H + 32), cap, fill=FG, font=FONT)
         x += w + gap
-    out.save(O + name + ".jpg", quality=92)
+    out.save(UI / (name + ".jpg"), quality=92)
     print(name, out.size)
 
 # 4.1 Навигация

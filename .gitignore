@@ -4,8 +4,8 @@
 .obsidian/workspace-mobile.json
 
 # Исходное видео обзора (2,9 ГБ) не хранится в git — только фото и расшифровки.
-media/*.mp4
-media/*.mov
+data/dc2/videos/
+data/dc2/audio/
 
 # Временные файлы пайплайна
 venv/

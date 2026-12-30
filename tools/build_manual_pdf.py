@@ -5,14 +5,14 @@
 Запуск из любой папки:  python3 tools/build_manual_pdf.py
 Нужны: pandoc, Google Chrome, пакет pymupdf.
 """
-import os, re, sys, subprocess, tempfile, urllib.parse
+import re, sys, subprocess, tempfile, urllib.parse
 from pathlib import Path
 import pymupdf as fitz
 
-ROOT = Path(__file__).resolve().parents[1]
-MD = ROOT / "dc2" / "Руководство_пользователя_DC2.md"
-OUT = ROOT / "dist" / "Руководство_пользователя_DC2.pdf"
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+from paths import DC2, DIST, pdf_workspace, CHROME
+
+MD = DC2 / "manual.md"
+OUT = DIST / "Руководство_пользователя_DC2.pdf"
 FOOTER_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
 FOOTER_TEXT = "Панель управления DC2 · Руководство пользователя"
 
@@ -35,7 +35,7 @@ th, td { border: 1px solid #c5cfdb; padding: 4pt 6pt; vertical-align: top; }
 figure { margin: 10pt 0 12pt; text-align: center; page-break-inside: avoid; break-inside: avoid; }
 figcaption { font-size: 9pt; color: #5a6b7c; margin-top: 4pt; }
 img { max-width: 100%; display: block; margin: 0 auto; }
-img[src*="screens/"] { width: 58mm; border: 1px solid #d5dde6; }
+img[src*="dc2/screenshots/"] { width: 58mm; border: 1px solid #d5dde6; }
 img[src*="annotated/"] { width: 96mm; }
 img[src*="ui/"] { width: 100%; max-width: 150mm; }
 hr { display: none; }
@@ -93,7 +93,7 @@ def preprocess(md: str):
 <div class="brand">Гребной тренажёр Dante</div>
 <h1>Панель управления<br>(дисплейный модуль DC2)</h1>
 <div class="sub">Руководство пользователя</div>
-<img src="../images/screens/main.jpg" alt="">
+<img src="../../data/dc2/screenshots/main.jpg" alt="">
 <div class="ver">Версия документа {m_doc.group(1).strip() if m_doc else ''}<br>Версия прошивки {m_fw.group(1).strip() if m_fw else ''}</div>
 </div>
 """
@@ -170,9 +170,7 @@ def finish(pdf: Path, headings, pages, out: Path):
 def main():
     cover, body, headings = preprocess(MD.read_text())
     with tempfile.TemporaryDirectory() as td:
-        wd = Path(td) / MD.parent.name
-        wd.mkdir()
-        os.symlink(ROOT / "images", wd.parent / "images")
+        wd = pdf_workspace(td, MD)
         pages = {}
         for attempt in range(3):
             pdf = render(cover, toc_html(headings, pages), body, wd)

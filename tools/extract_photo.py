@@ -1,4 +1,4 @@
-"""Вырезание экранов панели из фотографий media/IMG_*.jpg (3000×4000).
+"""Вырезание экранов панели из фотографий data/dc2/photos/IMG_*.jpg (3000×4000).
 1) грубо: чёрная рамка корпуса -> её «дырка» = экран (несколько порогов яркости);
 2) точно: в расширенной области ищутся 4 границы экран/рамка по перепаду яркости,
    линии подгоняются робастно, углы = пересечения; 3) перспективное выравнивание в 600×1024.
@@ -6,7 +6,8 @@
 """
 import cv2, numpy as np, glob, os
 from extract_screen import warp, order_pts
-from grab import norm
+from grab_frames import norm
+from paths import PHOTOS
 from PIL import Image, ImageOps
 def load(f):
     im=ImageOps.exif_transpose(Image.open(f)).convert('RGB'); return cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)
@@ -79,7 +80,7 @@ def refine(img,q):
     src=cv2.perspectiveTransform(corners.reshape(-1,1,2),Minv).reshape(4,2)
     return src,(inner,border)
 if __name__=="__main__":
-    for f in sorted(glob.glob("/Users/rust/work/dante-super-sport/doc/media/IMG_*.jpg")):
+    for f in sorted(glob.glob(str(PHOTOS / "IMG_*.jpg"))):
         name=os.path.basename(f)[:-4]; img=load(f); q,T=find(img)
         if q is None: print("FAIL",name); continue
         q2,_=refine(img,q); out,_=warp_to(img,q2,600,1024)

@@ -1,5 +1,6 @@
 import cv2, numpy as np, glob, os, json
-SRC = "final_screens"; OUT = "/Users/rust/work/dante-super-sport/doc/images/screens"
+from paths import SCREENS
+SRC = "final_screens"; OUT = SCREENS
 def status_line(img):
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     cy = cv2.inRange(hsv, (80, 60, 60), (110, 255, 255))

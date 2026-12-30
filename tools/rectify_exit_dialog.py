@@ -1,12 +1,13 @@
 """Выравнивание экрана «Выйти из тренировки» (кадр 464 с видео), у которого левый край
 экрана обрезан границей кадра. Гомография подбирается по элементам интерфейса:
 правый конец строки состояния, кнопки СТАТИСТИКА и ЛИДЕР, горизонтальность/вертикальность
-рамки всплывающего окна. Нужны full/f_464.jpg, feat.py и grab.py из рабочей папки пайплайна.
+рамки всплывающего окна. Нужны full/f_464.jpg, feat.py и grab_frames.py из рабочей папки пайплайна.
 """
+from paths import DC2, SCREENS
 import cv2, numpy as np, json
 from scipy.optimize import least_squares
 from feat import cyan
-from grab import norm
+from grab_frames import norm
 f=cv2.imread('full/f_464.jpg'); cy=cyan(f)>0
 def ymean(x,y0,y1,w=3):
     ys=[y for y in range(y0,y1) if cy[y,x-w:x+w+1].any()]; return float(np.mean(ys))
@@ -40,9 +41,9 @@ print('popup rect in ref:',apply(sol.x,left[0]),apply(sol.x,top[0]),apply(sol.x,
 out=cv2.warpPerspective(f,H,(600,1024),flags=cv2.INTER_AREA,borderValue=(12,14,16))
 out=norm(out)
 cv2.imwrite('cand/exit_fixed.jpg',out,[cv2.IMWRITE_JPEG_QUALITY,88])
-old=cv2.imread('/Users/rust/work/dante-super-sport/doc/images/screens/exit_dialog.jpg')
+old=cv2.imread(str(SCREENS / "exit_dialog.jpg"))
 # overlay hotspots on new
-d=json.load(open('/Users/rust/work/dante-super-sport/doc/tools/hotspots.json'))
+d=json.load(open(DC2 / "hotspots.json"))
 s=[s for s in d['screens'] if s['id']=='exit_dialog'][0]
 ov=out.copy()
 for hs in s['hotspots']:
