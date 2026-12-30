@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подсказки на экране · Dante</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1420px;background:#f2f6fa;color:#122b40;font:16px/1.5 system-ui;padding:20px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#145cac}h1{font-size:clamp(22px,3vw,32px);margin:8px 0}h2{font-size:21px;margin:6px 0}
+main{display:grid;grid-template-columns: minmax(280px,340px) 1fr;gap:20px;margin:14px 0}
+aside{background:white;border-radius:16px;padding:20px}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #aac2d5;border-radius:8px;padding:9px}
+select{width:100%;margin:8px 0 16px}button[aria-pressed=true]{background:#084c74;color:white}
+#list{display:grid;gap:6px}#list button{text-align:left}
+figure{background:#102633;margin:0;display:grid;place-items:center;border-radius:16px;padding:18px}
+#screen{position:relative;width:100%;max-width:48vh}#screen.wide{max-width:100%}img{width:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#fff;font-size:15px;font-weight:bold;border:2px solid #042535;border-radius:100%;width:29px;height:29px;padding:0;box-shadow:0 0 0 2px #fff}
+.pin[aria-pressed=true]{background:#ffcf56;color:#102633;box-shadow:0 0 0 3px #ffcf56}
+button:focus-visible{outline:3px solid #ff8248;outline-offset:3px}
+#tip{padding:14px;border-left:4px solid #078477;background:#ecfaf7;margin:16px 0}
+@media(max-width:780px){body{padding:12px}main{display:flex;flex-direction:column;gap:12px}aside{display:contents}figure{order:1}#tip{order:2;margin:0}#list{order:3}.row{order:4}select{margin:0}#screen{max-width:34vh}.pin{width:24px;height:24px;font-size:13px}}
+</style>
+<header><a href="../index.html">← Все руководства</a><small>DC2-V 0.6.26 · Dante Coach 0.5.0</small></header>
+<h1>Подсказки на экране</h1>
+Выберите экран и нажмите на цифру. Снимки учебные, действия на тренажёр не передаются.
+<main><aside>
+<select aria-label="Экран"></select>
+<div id="list"></div>
+<div id="tip" aria-live="polite"></div>
+<div class="row"><button id="prev">← Назад</button><small id="count"></small><button id="next">Далее →</button></div>
+</aside>
+<figure><div id="screen"><img alt=""></div></figure></main>
+<footer><a href="Практикум_DC2.html">Попробовать кнопки в практикуме</a><a href="Руководство_пользователя_DC2.pdf">DC2 · PDF</a><a href="Руководство_Dante_Coach.pdf">Coach · PDF</a></footer>
+<script>
+const pages=[
+['01-preview','Главное меню',[44,11,'Профиль','Сверьте имя или номер и вес в верхней строке до открытия тренировки. Если спортсмена назначил тренер, попросите его исправить ошибку в Coach.'],[25,26,'Быстрая тренировка','Здесь можно выбрать готовую дистанцию или время. Для свободной тренировки начните грести прямо в главном меню.'],[75,44,'История','Откройте список результатов. Если своей записи нет, проверьте дату и выбранного спортсмена.']],
+['05-preview','Спортсмен',[9,26,'Номер','Выберите один из шести местных профилей. Закрепите отдельный номер за каждым спортсменом, чтобы не смешать их результаты.'],[52,83,'Вес','Стрелками установите вес в килограммах. От него зависят Вт/кг и Km. Изменение веса не пересчитывает прошлые тренировки.'],[15,95,'Возврат','Вернитесь в меню и сверьте верхнюю строку. Назначение из Coach временно заменяет местный профиль.']],
+['11-preview','Быстрая тренировка',[50,22,'Цель','Выберите дистанцию или время. Для интервальной работы выберите 500 м с минутой отдыха.'],[78,54,'Сплиты','Выберите «Одиночная со сплитами» и нажмите «Изменить». Задайте цель и длину отрезка, чтобы затем сравнить части дистанции.'],[48,95,'Переход к тренировке','Сначала проверьте вес. Он фиксируется при открытии экрана тренировки, ещё до первого гребка.']],
+['12-preview','Тренировка',[54,17,'Темп','Темп показывает, за какое время вы пройдёте 500 м с текущей скоростью. Чем меньше время, тем выше скорость.'],[21,23,'Частота гребков','Смотрите на число гребков в минуту вместе с темпом. Учащение гребков само по себе не означает ускорения.'],[84,23,'Пульс','Значение рядом с сердцем поступает с пульсометра. Если показаний нет, проверьте подключение датчика.']],
+['14-all','История',[88,10,'Все или мои','Сначала видны все спортсмены. Нажмите «Мои», чтобы оставить записи назначенного в Coach спортсмена или текущего местного профиля. Кнопка «Все» вернёт полный список.'],[10,17,'День','Откройте календарь и выберите дату. Если результат не найден, проверьте часы панели.'],[85,30,'Результат','Нажмите на строку занятия и сравните время, дистанцию и темп.']],
+['04','Настройка заезда',[47,29,'Группа','Задайте одну группу для участников заезда. Уточните её номер у тренера.'],[47,56,'Дорожка','В одной группе дорожки должны различаться. Группа 1 и дорожка 3 дают номер участника 1003. Сверьте его с организатором.']],
+['main_devices','Тренажёры',[10,14,'Связь','Сверьте количество подключённых тренажёров с числом мест. Если видны не все, проверьте подключение компьютера и панелей к одной сети.'],[28,42,'Адрес','Сравните группу и дорожку в карточке с экраном заезда на панели. У соседних тренажёров должны быть разные пары номеров.'],[13,55,'Ход работы','Проверьте цель и пройденную дистанцию. Для наблюдения сразу за всей группой перейдите на вкладку «Тренер».']],
+['coach_grid','Экран тренера',[9,46,'Спортсмен','Проверьте имя под номером дорожки. Нажмите на плитку для подробного просмотра.'],[35,65,'Темп и частота','Слева указано время на 500 м, справа — число гребков в минуту. Сравните эти показатели у соседних спортсменов.'],[60,84,'Нижняя строка','Здесь можно сверить мощность, пульс, остаток дистанции и время.']],
+['pending','Вес на следующую тренировку',[43,33,'Предупреждение','Новый вес уже передан, но текущая тренировка продолжится с весом, зафиксированным при старте. Перед следующим занятием сверьте вес на дисплее.'],[53,81,'Пульс и зона','Число рядом с ЧСС показывает пульс в ударах в минуту. Обозначение зоны помогает оценить нагрузку с учётом настроек спортсмена.']],
+['journal','Журнал',[77,6,'Фильтр','Выберите спортсмена. Если запись пропала, вернитесь к полному списку и проверьте занятия без спортсмена.'],[39,21,'Разбор','Нажмите на строку нужной тренировки, чтобы посмотреть графики и сравнить отрезки.'],[95,40,'Выгрузка','Нажмите CSV в конце нужной строки, чтобы сохранить данные для работы в таблице.']]
+];
+const images=__IMAGES__;
+const el=s=>document.querySelector(s),menu=el('select'),screenBox=el('#screen');
+for(const [i,[key,title]] of pages.entries())menu.add(new Option((i<6?'DC2 · ':'Coach · ')+title,key));
+function show(){
+ const [name,pos]=location.hash.slice(1).split('/');
+ const i=Math.max(0,pages.findIndex(p=>p[0]===name));
+ const [key,title,...tips]=pages[i],current=tips[Number(pos)-1]?Number(pos)-1:0;
+ menu.selectedIndex=i;
+ el('img').src=images[key];el('img').alt=title;
+ screenBox.classList.toggle('wide',i>=6 && key!=='pending');
+ el('#list').replaceChildren();document.querySelectorAll('.pin').forEach(b=>b.remove());
+ tips.forEach(([x,y,label,text],j)=>{
+  for(const pin of [true,false]){
+   const b=document.createElement('button');
+   b.textContent=pin?j+1:(j+1)+'. '+label;
+   b.setAttribute('aria-label',(j+1)+'. '+label);
+   b.setAttribute('aria-pressed',j===current);
+   if(pin){b.className='pin';b.style.left=x+'%';b.style.top=y+'%'}
+   b.onclick=()=>location.hash=key+'/'+(j+1);
+   (pin?screenBox:el('#list')).append(b);
+  }
+  if(j===current)el('#tip').textContent=label+'. '+text;
+ });
+ el('#count').textContent=(i+1)+' из '+pages.length;
+ el('#prev').disabled=i===0;el('#next').disabled=i===pages.length-1;
+}
+menu.onchange=()=>location.hash=menu.value;
+el('#prev').onclick=()=>location.hash=pages[menu.selectedIndex-1][0];
+el('#next').onclick=()=>location.hash=pages[menu.selectedIndex+1][0];
+window.onhashchange=show;show();
+</script></html>

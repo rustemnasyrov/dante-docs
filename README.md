@@ -11,6 +11,8 @@
 | Спортсмен | [Панель DC2](dist/Руководство_пользователя_DC2.pdf) | [Быстрый старт](dist/Быстрый_старт.pdf) | [Текст](src/dc2/manual.md) · [Памятка](src/dc2/quick-start.html) |
 | Тренер | [Dante Coach](dist/Руководство_Dante_Coach.pdf) | [Проверка зала](dist/Памятка_Dante_Coach.pdf) | [Текст](src/dante-coach/manual.md) · [Памятка](src/dante-coach/quick-start.html) |
 
+[Интерактивная справка по DC2-V и Coach](dist/Подсказки.html) содержит пояснения на снимках. Сборка из `src/templates/guide.html` выполняется командой `python3 tools/build_guide.py` или при общей сборке.
+
 В [практикуме](https://rustemnasyrov.github.io/dante-docs/dist/Практикум_DC2.html) можно нажимать кнопки двух дисплеев. Для работы без интернета скачайте [HTML](dist/Практикум_DC2.html) и откройте его в браузере. В имитаторе история открывается на личных записях. На DC2-V 0.6.26 сначала показаны все спортсмены.
 
 Прежнее название Dante Coach — Dante stats monitor. Старый адрес PDF ведёт на копию текущего руководства. Переход с сохранением базы описан в разделе 3.3. [Сценарии прежних видеоруководств](src/dante-coach/scripts/) относятся к версиям 0.3.0 и 0.3.1.

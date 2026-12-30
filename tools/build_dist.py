@@ -30,5 +30,5 @@ if __name__ == "__main__":
     DIST.mkdir(exist_ok=True)
     quick_start(DC2, "Быстрый_старт")
     quick_start(COACH, "Памятка_Dante_Coach")
-    for script in ("build_help.py", "build_manual_pdf.py", "build_coach_pdf.py"):
+    for script in ("build_help.py", "build_guide.py", "build_manual_pdf.py", "build_coach_pdf.py"):
         subprocess.run([sys.executable, str(TOOLS / script)], check=True)
